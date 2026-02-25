@@ -11,14 +11,19 @@ def index(request):
 # Peticion get
 @csrf_exempt
 def get_pizzas(request):
+    if request.method != "GET":
+        return JsonResponse({"error": "Método no permitido"}, status=405)
+
     pizzas = Pizza.objects.all()
     data = list(pizzas.values())
     return JsonResponse(data, safe=False)
 
 
-# Peticion Get
 @csrf_exempt
 def get_pizza(request, id):
+    if request.method != "GET":
+        return JsonResponse({"error": "Método no permitido"}, status=405)
+
     try:
         pizza = Pizza.objects.get(id=id)
         data = {
